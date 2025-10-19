@@ -1,0 +1,32 @@
+fastapi
+uvicorn
+crewai
+crewai-tools
+python-multipart
+pydantic>=2.6.1
+pydantic-settings
+python-dotenv
+
+# LLM
+openai
+langchain
+langchain-openai
+
+# Firebase
+firebase-admin
+
+# Vector DB
+chromadb
+
+# Document Parsing
+PyPDF2
+python-docx
+pypdf
+# Web Search & Research
+requests
+beautifulsoup4
+googlesearch-python
+
+# Utilities
+httpx
+aiofiles

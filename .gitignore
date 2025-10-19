@@ -1,0 +1,17 @@
+# ignore firebase credentials
+backend/credentials/resume-optimization-syst-firebase-adminsdk.json
+backend/credentials
+
+# Ignore Python cache files
+__pycache__/
+*.py[cod]
+*$py.class
+
+
+# ignore virtual environments
+venv/
+.env/
+.env
+# ignore IDE/editor settings
+.vscode/
+.idea/

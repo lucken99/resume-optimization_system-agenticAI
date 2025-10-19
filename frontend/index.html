@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Resume Optimization System</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>🎯 Resume Optimization System</h1>
+            <p class="subtitle">AI-Powered Conversational Resume Enhancement</p>
+        </header>
+
+        <div class="main-content">
+            <!-- Upload Section -->
+            <div class="upload-section" id="uploadSection">
+                <div class="upload-box">
+                    <svg class="upload-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor">
+                        <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+                        <polyline points="17 8 12 3 7 8"></polyline>
+                        <line x1="12" y1="3" x2="12" y2="15"></line>
+                    </svg>
+                    <h2>Upload Your Resume</h2>
+                    <p>PDF or DOCX format (Max 10MB)</p>
+                    <input type="file" id="resumeFile" accept=".pdf,.docx" hidden>
+                    <button class="btn btn-primary" onclick="document.getElementById('resumeFile').click()">
+                        Choose File
+                    </button>
+                    <p class="file-name" id="fileName"></p>
+                    <button class="btn btn-success" id="uploadBtn" style="display: none;">Upload</button>
+                </div>
+            </div>
+
+            <!-- Chat Interface -->
+            <div class="chat-container" id="chatContainer" style="display: none;">
+                <div class="chat-sidebar">
+                    <div class="sidebar-header">
+                        <h3>Resume Status</h3>
+                    </div>
+                    <div class="resume-info" id="resumeInfo">
+                        <p>Resume loaded ✓</p>
+                        <div class="version-info">
+                            <span class="version-badge" id="versionBadge">v1</span>
+                        </div>
+                    </div>
+                    <div class="suggestions">
+                        <h4>Try asking:</h4>
+                        <button class="suggestion-btn" onclick="sendSuggestion('Optimize my resume for Google')">
+                            Optimize for Google
+                        </button>
+                        <button class="suggestion-btn" onclick="sendSuggestion('Enhance my experience section with more metrics')">
+                            Add metrics to experience
+                        </button>
+                        <button class="suggestion-btn" onclick="sendSuggestion('Match my resume to this job description')">
+                            Match to job description
+                        </button>
+                        <button class="suggestion-btn" onclick="sendSuggestion('Translate my resume to Spanish')">
+                            Translate to Spanish
+                        </button>
+                    </div>
+
+                    <!-- NEW: Workflow Panel -->
+                    <div class="workflow-panel" id="workflowPanel" style="display: none;">
+                        <div class="workflow-header">
+                            <h4>🔄 Processing Workflow</h4>
+                            <div class="progress-bar-container">
+                                <div class="progress-bar" id="workflow-progress"></div>
+                            </div>
+                        </div>
+                        <div class="workflow-steps-container">
+                            <div class="workflow-step pending" id="step-routing">
+                                <span class="step-icon">⏸</span>
+                                <div class="step-content">
+                                    <div class="step-title">Intent Detection</div>
+                                    <div class="step-message">Analyzing request...</div>
+                                </div>
+                            </div>
+
+                            <div class="workflow-step pending" id="step-agent-selection">
+                                <span class="step-icon">⏸</span>
+                                <div class="step-content">
+                                    <div class="step-title">Agent Selection</div>
+                                    <div class="step-message">Waiting...</div>
+                                </div>
+                            </div>
+
+                            <div class="workflow-step pending" id="step-processing">
+                                <span class="step-icon">⏸</span>
+                                <div class="step-content">
+                                    <div class="step-title">Processing</div>
+                                    <div class="step-message">Waiting...</div>
+                                </div>
+                            </div>
+
+                            <div class="workflow-step pending" id="step-complete">
+                                <span class="step-icon">⏸</span>
+                                <div class="step-content">
+                                    <div class="step-title">Complete</div>
+                                    <div class="step-message">Waiting...</div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="chat-main">
+                    <div class="chat-messages" id="chatMessages">
+                        <div class="message system-message">
+                            <p>👋 Hi! I'm your resume optimization assistant. I can help you:</p>
+                            <ul>
+                                <li>🏢 Optimize your resume for specific companies</li>
+                                <li>📄 Match your resume to job descriptions</li>
+                                <li>✨ Enhance specific sections with better wording and metrics</li>
+                                <li>🌍 Translate and localize your resume</li>
+                            </ul>
+                            <p>What would you like to work on?</p>
+                        </div>
+                    </div>
+
+                    <div class="chat-input-container">
+                        <div class="typing-indicator" id="typingIndicator" style="display: none;">
+                            <span></span><span></span><span></span>
+                        </div>
+                        <div class="input-wrapper">
+                            <textarea
+                                id="messageInput"
+                                placeholder="Type your message... (e.g., 'Optimize my resume for Amazon')"
+                                rows="1"
+                            ></textarea>
+                            <button class="btn-send" id="sendBtn">
+                                <svg viewBox="0 0 24 24" fill="currentColor">
+                                    <path d="M2.01 21L23 12 2.01 3 2 10l15 2-15 2z"></path>
+                                </svg>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="resume-preview" id="resumePreview">
+                    <div class="preview-header">
+                        <h3>Resume Preview</h3>
+                        <button class="btn-icon" onclick="togglePreview()">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor">
+                                <polyline points="18 15 12 9 6 15"></polyline>
+                            </svg>
+                        </button>
+                    </div>
+                    <div class="preview-content" id="previewContent">
+                        <p class="preview-placeholder">Resume will appear here...</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+</html>
